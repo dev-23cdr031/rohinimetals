@@ -109,14 +109,8 @@ function initCinematicLoader() {
       <canvas id="loader-canvas" class="loader-canvas"></canvas>
       <div class="loader-content">
         <div class="loader-mark-wrap">
-          <svg class="loader-mark" viewBox="0 0 40 40" aria-hidden="true">
-            <path class="loader-path" d="M20 2.5 37.5 20 20 37.5 2.5 20Z"/>
-            <path class="loader-path-inner" d="M20 7.5 32.5 20 20 32.5 7.5 20Z"/>
-            <path class="loader-core" d="m20 13 7 7-7 7-7-7z"/>
-            <text x="20" y="22.2">RM</text>
-          </svg>
+          <img class="loader-mark" src="assets/images/rohini-metals-logo.png" alt="Rohini Metals">
         </div>
-        <div class="loader-title">ROHINI METALS</div>
         <div class="loader-tagline">Precision In Every Particle</div>
         <div class="loader-progress-wrap">
           <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
