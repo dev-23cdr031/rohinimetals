@@ -1336,11 +1336,6 @@ function initFacilityShowcase() {
       desc: "Rows of drums in a covered storage area."
     },
     {
-      title: "Palletized Packaging & Dispatch Warehouse",
-      tag: "Packaging & Dispatch",
-      desc: "Moisture-sealed corrugated cartons stacked securely on pallets ready for freight containerization and nationwide distribution."
-    },
-    {
       title: "Rohini Metals Facility Entrance",
       tag: "Facility Grounds",
       desc: "A view of the entrance and surrounding greenery."
