@@ -32,6 +32,7 @@ function renderChrome() {
   const footer = document.querySelector("#site-footer");
 
   const links = navigation.map(([label, href, key]) =>
+    key === "products" ? `<details class="nav-products"><summary>Products</summary><div class="nav-products-menu"><a href="products-pyrotechnic.html">Pyrotechnic</a><a href="products-industrial.html">Industrial / Air atomized</a><a href="products-aac.html">AAC blocks</a></div></details>` :
     `<a href="${href}"${key === page ? ' aria-current="page"' : ""}${key === "contact" ? ' class="nav-cta"' : ""}>${label}</a>`
   ).join("");
 
@@ -45,7 +46,7 @@ function renderChrome() {
       <div class="header-inner">
         ${brand}
         <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
-          <span></span><span></span>
+          <span></span><span></span><span></span>
         </button>
         <nav class="main-nav" id="primary-navigation" aria-label="Primary navigation">
           ${links}
@@ -383,30 +384,58 @@ function initNavigation() {
   const header = document.querySelector(".site-header");
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".main-nav");
+  const mobileQuery = window.matchMedia("(max-width: 990px)");
+
+  const syncMenuOffset = () => {
+    if (header) {
+      document.documentElement.style.setProperty("--mobile-nav-top", `${header.offsetHeight}px`);
+    }
+  };
+
+  const setMenuState = (open) => {
+    if (!toggle || !nav) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    nav.classList.toggle("open", open);
+    document.body.classList.toggle("menu-open", open);
+  };
 
   const updateScroll = () => {
     const scrolled = window.scrollY > 24;
     header?.classList.toggle("scrolled", scrolled);
+    syncMenuOffset();
   };
 
   window.addEventListener("scroll", updateScroll, { passive: true });
   updateScroll();
 
   toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-    nav.classList.toggle("open", open);
-    document.body.classList.toggle("menu-open", open);
+    setMenuState(toggle.getAttribute("aria-expanded") !== "true");
   });
 
   nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-    nav.classList.remove("open");
-    toggle?.setAttribute("aria-expanded", "false");
-    toggle?.setAttribute("aria-label", "Open navigation");
-    document.body.classList.remove("menu-open");
+    setMenuState(false);
   }));
 
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setMenuState(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!mobileQuery.matches || toggle?.getAttribute("aria-expanded") !== "true") return;
+    if (!nav?.contains(event.target) && !toggle?.contains(event.target)) setMenuState(false);
+  });
+
+  const handleViewportChange = () => {
+    syncMenuOffset();
+    if (!mobileQuery.matches) setMenuState(false);
+  };
+  mobileQuery.addEventListener("change", handleViewportChange);
+  window.addEventListener("resize", syncMenuOffset, { passive: true });
+  syncMenuOffset();
 }
 
 /* ============================================================
@@ -1098,6 +1127,8 @@ function initHeroSlideshow() {
   let currentIndex = 0;
   let autoplayTimer = null;
   let isPaused = false;
+  let isSliderVisible = true;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slideDuration = 6000; // 6 seconds per slide
 
   const resetKenBurns = (slideEl) => {
@@ -1139,9 +1170,10 @@ function initHeroSlideshow() {
   };
 
   const startAutoplay = () => {
+    if (reducedMotion) return;
     if (autoplayTimer) clearInterval(autoplayTimer);
     autoplayTimer = setInterval(() => {
-      if (!isPaused) {
+      if (!isPaused && isSliderVisible && !document.hidden) {
         goToSlide(currentIndex + 1);
       }
     }, slideDuration);
@@ -1181,6 +1213,13 @@ function initHeroSlideshow() {
   slider.addEventListener("focusout", () => {
     isPaused = false;
   });
+
+  if ("IntersectionObserver" in window) {
+    const sliderObserver = new IntersectionObserver(([entry]) => {
+      isSliderVisible = entry.isIntersecting;
+    }, { threshold: 0.1 });
+    sliderObserver.observe(slider);
+  }
 
   // Keyboard navigation when slider is active
   window.addEventListener("keydown", (e) => {
@@ -1262,21 +1301,6 @@ function initFacilityShowcase() {
       desc: "Stacks of aluminium ingots beside a melting furnace."
     },
     {
-      title: "Heavy-Duty Milling Drive & Motor Assembly",
-      tag: "Mechanical Power",
-      desc: "Industrial-grade electric motor, heavy gearbox, and mechanical drive assembly powering our primary processing lines."
-    },
-    {
-      title: "Molten Atomisation & Milling Plant",
-      tag: "Thermal Milling",
-      desc: "Horizontal rotary milling cylinder and high-pressure atomisation system delivering controlled particle morphology."
-    },
-    {
-      title: "Multi-Stage Cyclone Classifier Tower",
-      tag: "Aerodynamic Classification",
-      desc: "Vertical cyclone classification system separating atomised powder streams by precise particle density and size brackets."
-    },
-    {
       title: "Production Building Exterior",
       tag: "Processing Facility",
       desc: "An exterior view of a production building on the campus."
@@ -1295,11 +1319,6 @@ function initFacilityShowcase() {
       title: "Sieve Shaker Separation Hall",
       tag: "Precision Sieving",
       desc: "The entrance to the sieve shaker room."
-    },
-    {
-      title: "Finished Powder Collection Station",
-      tag: "Powder Collection",
-      desc: "Precision cyclone collection station filling sealed steel drums under controlled atmospheric conditions."
     },
     {
       title: "Pyrotechnic Ignition & Burn Testing",
@@ -1463,7 +1482,94 @@ function initFacilityShowcase() {
 /* ============================================================
    INIT ON DOM READY
    ============================================================ */
+function initProductComparison() {
+  const selector = document.querySelector('#product-category');
+  if (!selector) return;
+  const sections = Array.from(document.querySelectorAll('.shop-section'));
+
+  sections.forEach((section) => {
+    const grid = section.querySelector('.shop-grid');
+    const cards = Array.from(grid.querySelectorAll('.shop-card'));
+    if (!cards.length) return;
+    const products = cards.map((card) => ({
+      name: card.querySelector('h3').textContent.trim().replace(/\s+/g, ' '),
+      application: card.querySelector('.shop-card-content > p:not(.shop-card-type)').textContent.trim(),
+      specs: Array.from(card.querySelectorAll('.shop-specs > div')).map((row) => [row.querySelector('dt').textContent, row.querySelector('dd').textContent]),
+      link: card.querySelector('.shop-enquire').getAttribute('href')
+    }));
+    const wrapper = document.createElement('div');
+    wrapper.className = 'catalog-table-scroll';
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', `${section.querySelector('h2').textContent.trim()} specifications`);
+    wrapper.tabIndex = 0;
+    const table = document.createElement('table');
+    table.className = 'catalog-table';
+    const head = table.createTHead();
+    const header = head.insertRow();
+    const heading = document.createElement('th');
+    heading.scope = 'col';
+    heading.textContent = 'Specification';
+    header.append(heading);
+    products.forEach((product) => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = product.name;
+      header.append(th);
+    });
+    const body = table.createTBody();
+    const addRow = (label, values) => {
+      const row = body.insertRow();
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = label;
+      row.append(th);
+      values.forEach((value) => { const cell = row.insertCell(); cell.textContent = value; });
+      return row;
+    };
+    addRow('Application', products.map((product) => product.application));
+    products[0].specs.forEach(([label], index) => addRow(label, products.map((product) => product.specs[index]?.[1] ?? '–')));
+    const downloads = addRow('Product sheet', products.map(() => ''));
+    products.forEach((product, index) => {
+      const slug = product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const link = document.createElement('a');
+      link.href = `assets/product-pdfs/${slug}.pdf`;
+      link.download = `${slug}.pdf`;
+      link.textContent = 'Download PDF ↓';
+      link.setAttribute('aria-label', `Download ${product.name} product sheet (PDF)`);
+      downloads.cells[index + 1].append(link);
+    });
+    const enquiry = addRow('Enquiry', products.map(() => ''));
+    products.forEach((product, index) => {
+      const link = document.createElement('a');
+      link.href = product.link;
+      link.textContent = 'Enquire ↗';
+      link.setAttribute('aria-label', `Enquire about ${product.name}`);
+      enquiry.cells[index + 1].append(link);
+    });
+    wrapper.append(table);
+    const hint = document.createElement('p');
+    hint.className = 'catalog-scroll-hint';
+    hint.textContent = 'Scroll horizontally to compare all grades →';
+    grid.replaceWith(hint, wrapper);
+  });
+
+  const showCategory = (category) => {
+    if (!sections.some((section) => section.id === category)) category = 'pyro';
+    selector.value = category;
+    sections.forEach((section) => { section.hidden = section.id !== category; });
+  };
+  const categoryPages = { pyro: 'products-pyrotechnic.html', industrial: 'products-industrial.html', aac: 'products-aac.html' };
+  selector.addEventListener('change', () => { window.location.href = categoryPages[selector.value]; });
+  window.addEventListener('hashchange', () => {
+    const category = location.hash.slice(1);
+    if (['pyro', 'industrial', 'aac'].includes(category)) showCategory(category);
+  });
+  const pageCategory = { 'products-pyrotechnic.html': 'pyro', 'products-industrial.html': 'industrial', 'products-aac.html': 'aac' }[location.pathname.split('/').pop()];
+  showCategory(pageCategory || location.hash.slice(1));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initProductComparison();
   renderChrome();
   initProductGuide();
   initCinematicLoader();
