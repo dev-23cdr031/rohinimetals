@@ -4690,6 +4690,57 @@ body[data-page="contact"] .contact-map-label {
   letter-spacing: .08em;
 }
 
+body[data-page="contact"] .contact-certificate {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+  background: #eef5f6;
+}
+
+body[data-page="contact"] .contact-certificate-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+body[data-page="contact"] .contact-certificate-copy h2 {
+  margin: 1rem 0;
+  color: var(--contact-navy);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.1;
+}
+
+body[data-page="contact"] .contact-certificate-copy > p:not(.contact-overline) {
+  max-width: 32rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.7;
+}
+
+body[data-page="contact"] .contact-certificate-copy a {
+  color: var(--contact-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+body[data-page="contact"] .contact-certificate-image {
+  display: block;
+  padding: .5rem;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(13, 38, 61, .12);
+}
+
+body[data-page="contact"] .contact-certificate-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 767px) {
+  body[data-page="contact"] .contact-certificate-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
 body[data-page="contact"] .contact-close {
   padding: clamp(3rem, 6vw, 5.5rem) 0;
   color: #fff;
