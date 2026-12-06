@@ -6,18 +6,33 @@ document.addEventListener('DOMContentLoaded', () => {
     industrial: { name: 'Industrial', title: 'Fine particles.<br><em>Broad possibilities.</em>', copy: 'Five air atomized grades, from fine powders to coarse fractions. Find the specification for your process.', count: '05', number: '02', next: 'aac', file: 'products-industrial.html' },
     aac: { name: 'AAC blocks', title: 'Small particles.<br><em>Built for more.</em>', copy: 'Explore RMC-60 aluminium powder for AAC blocks. Every published specification, clearly presented.', count: '01', number: '03', next: 'pyro', file: 'products-aac.html' }
   };
+  const pageRanges = {
+    'products-pyrotechnic.html': 'pyro',
+    'products-industrial.html': 'industrial',
+    'products-aac.html': 'aac'
+  };
+  const pageName = window.location.pathname.split('/').pop();
+  const isRangePage = Boolean(pageRanges[pageName]);
+  if (isRangePage) selector.value = pageRanges[pageName];
   const hero = document.querySelector('.shop-hero');
+  const main = document.querySelector('main');
+  const applications = document.querySelector('.applications-section');
+  const productGuide = document.querySelector('.product-guide');
+  if (applications && productGuide) {
+    applications.append(productGuide);
+    productGuide.classList.add('product-guide-inline');
+  }
   const progress = document.createElement('div');
   progress.className = 'product-scroll-progress';
   progress.setAttribute('aria-hidden', 'true');
   document.body.append(progress);
   const closing = document.createElement('section');
   closing.className = 'product-next';
-  document.querySelector('main').append(closing);
 
   function updateRange() {
     const key = selector.value;
     const range = ranges[key];
+    if (!closing.isConnected) main.append(closing);
     document.title = `${range.name} Aluminium Powder | Rohini Metals`;
     document.body.dataset.range = key;
     hero.querySelector('.shop-hero-copy').innerHTML = `<p class="shop-kicker">ROHINI METALS <span>/</span> ${range.number} — ${range.name.toUpperCase()}</p><h1>${range.title}</h1><p class="shop-intro">${range.copy}</p><a class="shop-hero-link" href="#product-selector">Explore specifications <span aria-hidden="true">↓</span></a>`;
@@ -28,8 +43,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.catalog-selector h2').textContent = range.name + ' powders';
     document.querySelector('.catalog-selector p').textContent = 'Choose a range. Compare. Download.';
   }
-  updateRange();
-  window.addEventListener('hashchange', updateRange);
+  if (isRangePage) {
+    updateRange();
+    window.addEventListener('hashchange', updateRange);
+  }
 
   // Preserve links to individual grades by focusing their comparison column.
   function revealGrade() {

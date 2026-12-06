@@ -38,9 +38,9 @@ async function main() {
         .eyebrow { color: #a4dbe2; font-size: 8pt; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
         h1 { margin: 9px 0 5px; font-size: 27pt; line-height: 1.1; }
         .category { color: #d3e6ee; font-size: 10pt; }
-        .application { display: flex; gap: 20px; align-items: baseline; padding: 20px 2px; border-bottom: 1px solid #d5e0e5; }
-        .section-label { flex: 0 0 110px; color: #167481; font-size: 8pt; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
-        .application p { margin: 0; font-size: 11pt; line-height: 1.4; }
+        .application { display: flex; gap: 20px; align-items: baseline; margin-top: 17px; padding-top: 14px; border-top: 1px solid rgba(164, 219, 226, .38); }
+        .section-label { flex: 0 0 110px; color: #a4dbe2; font-size: 8pt; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+        .application p { margin: 0; color: #f0f7fa; font-size: 11pt; line-height: 1.45; }
         .spec-heading { display: flex; justify-content: space-between; align-items: end; margin: 24px 2px 10px; }
         h2 { margin: 0; font-size: 15pt; }
         .spec-heading span { color: #65808b; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; }
@@ -59,8 +59,12 @@ async function main() {
           <img class="logo" src="data:image/png;base64,${logo}" alt="Rohini Metals">
           <div class="document-label">PRODUCT<br>SPECIFICATION</div>
         </header>
-        <section class="hero"><div class="eyebrow">Aluminium powder / Product sheet</div><h1>${escape(product.name)}</h1><div class="category">${escape(category)} aluminium powder</div></section>
-        <section class="application"><div class="section-label">Application</div><p>${escape(product.application)}</p></section>
+        <section class="hero">
+          <div class="eyebrow">Aluminium powder / Product sheet</div>
+          <h1>${escape(product.name)}</h1>
+          <div class="category">${escape(category)} aluminium powder</div>
+          <div class="application"><div class="section-label">Application</div><p>${escape(product.application)}</p></div>
+        </section>
         <section><div class="spec-heading"><h2>Published specifications</h2><span>Product data</span></div>
           <table><thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead><tbody>${product.specs.map(([label, value]) => `<tr><th scope="row">${escape(label)}</th><td>${escape(value)}</td></tr>`).join('')}</tbody></table>
         </section>

@@ -30,9 +30,10 @@ function renderChrome() {
   const page = document.body.dataset.page || "home";
   const header = document.querySelector("#site-header");
   const footer = document.querySelector("#site-footer");
+  const isProductsOverview = window.location.pathname.replace(/\/+$/, "").split("/").pop() === "products.html";
 
   const links = navigation.map(([label, href, key]) =>
-    key === "products" ? `<details class="nav-products"><summary>Products</summary><div class="nav-products-menu"><a href="products-pyrotechnic.html">Pyrotechnic</a><a href="products-industrial.html">Industrial / Air atomized</a><a href="products-aac.html">AAC blocks</a></div></details>` :
+    key === "products" ? `<details class="nav-products"><summary>Products</summary><div class="nav-products-menu"><a href="products.html"${isProductsOverview ? ' aria-current="page"' : ""}>All products</a><a href="products-pyrotechnic.html">Pyrotechnic</a><a href="products-industrial.html">Industrial / Air atomized</a><a href="products-aac.html">AAC blocks</a></div></details>` :
     `<a href="${href}"${key === page ? ' aria-current="page"' : ""}${key === "contact" ? ' class="nav-cta"' : ""}>${label}</a>`
   ).join("");
 
@@ -1560,7 +1561,10 @@ function initProductComparison() {
     if (['pyro', 'industrial', 'aac'].includes(category)) showCategory(category);
   });
   const pageCategory = { 'products-pyrotechnic.html': 'pyro', 'products-industrial.html': 'industrial', 'products-aac.html': 'aac' }[location.pathname.split('/').pop()];
-  showCategory(pageCategory || location.hash.slice(1));
+  const hashCategory = location.hash.slice(1);
+  if (pageCategory) showCategory(pageCategory);
+  else if (['pyro', 'industrial', 'aac'].includes(hashCategory)) showCategory(hashCategory);
+  else sections.forEach((section) => { section.hidden = false; });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
