@@ -80,7 +80,7 @@ function renderChrome() {
         </div>
         <div class="footer-column footer-contact">
           <h3>Contact</h3>
-          <p><a href="tel:+914562280105">+91 4562 280105</a><br><a href="tel:+914562280150">+91 4562 280150</a></p>
+          <p><a href="tel:+919843052912">+91 98430 52912</a><br><a href="tel:+919944422122">+91 99444 22122</a><br><a href="tel:+919902724399">+91 99027 24399</a><br><a href="tel:+919488252912">+91 94882 52912</a></p>
           <p><a href="mailto:rohini@tksp.in">rohini@tksp.in</a></p>
           <p>Virudhunagar – 626 001<br>Tamil Nadu, India</p>
         </div>

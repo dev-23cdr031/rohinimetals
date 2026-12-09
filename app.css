@@ -4690,53 +4690,95 @@ body[data-page="contact"] .contact-map-label {
   letter-spacing: .08em;
 }
 
-body[data-page="contact"] .contact-certificate {
+body[data-page="quality"] .contact-certificate {
+  --contact-navy: #0b1f3a;
   padding: clamp(3rem, 6vw, 5.5rem) 0;
   background: #eef5f6;
 }
 
-body[data-page="contact"] .contact-certificate-inner {
+body[data-page="quality"] .contact-certificate-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: start;
   gap: clamp(2rem, 6vw, 6rem);
 }
 
-body[data-page="contact"] .contact-certificate-copy h2 {
+body[data-page="quality"] .contact-certificate-copy h2 {
   margin: 1rem 0;
   color: var(--contact-navy);
   font-size: clamp(2rem, 3.5vw, 3.2rem);
   line-height: 1.1;
 }
 
-body[data-page="contact"] .contact-certificate-copy > p:not(.contact-overline) {
+body[data-page="quality"] .contact-certificate-copy > p:not(.quality-section-label) {
   max-width: 32rem;
   margin-bottom: 1.5rem;
   line-height: 1.7;
 }
 
-body[data-page="contact"] .contact-certificate-copy a {
+body[data-page="quality"] .contact-certificate-copy a {
   color: var(--contact-navy);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: .25em;
 }
 
-body[data-page="contact"] .contact-certificate-image {
+body[data-page="quality"] .contact-certificate-details {
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1px solid rgba(13, 38, 61, .2);
+  max-width: 32rem;
+}
+
+body[data-page="quality"] .contact-certificate-details h3 {
+  margin: .8rem 0;
+  color: var(--contact-navy);
+  font-size: 1.45rem;
+}
+
+body[data-page="quality"] .contact-certificate-details > p:not(.quality-section-label) {
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+body[data-page="quality"] .contact-certificate-details dl {
+  margin: 0;
+}
+
+body[data-page="quality"] .contact-certificate-details dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 0;
+  border-bottom: 1px solid rgba(13, 38, 61, .15);
+}
+
+body[data-page="quality"] .contact-certificate-details dt {
+  color: #52677a;
+}
+
+body[data-page="quality"] .contact-certificate-details dd {
+  margin: 0;
+  color: var(--contact-navy);
+  font-weight: 600;
+  text-align: right;
+}
+
+body[data-page="quality"] .contact-certificate-image {
   display: block;
   padding: .5rem;
   background: #fff;
   box-shadow: 0 12px 35px rgba(13, 38, 61, .12);
 }
 
-body[data-page="contact"] .contact-certificate-image img {
+body[data-page="quality"] .contact-certificate-image img {
   display: block;
   width: 100%;
   height: auto;
 }
 
 @media (max-width: 767px) {
-  body[data-page="contact"] .contact-certificate-inner {
+  body[data-page="quality"] .contact-certificate-inner {
     grid-template-columns: 1fr;
   }
 }

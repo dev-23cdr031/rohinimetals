@@ -16,12 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (isRangePage) selector.value = pageRanges[pageName];
   const hero = document.querySelector('.shop-hero');
   const main = document.querySelector('main');
-  const applications = document.querySelector('.applications-section');
-  const productGuide = document.querySelector('.product-guide');
-  if (applications && productGuide) {
-    applications.append(productGuide);
-    productGuide.classList.add('product-guide-inline');
-  }
   const progress = document.createElement('div');
   progress.className = 'product-scroll-progress';
   progress.setAttribute('aria-hidden', 'true');
