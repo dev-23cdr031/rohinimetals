@@ -83,6 +83,14 @@ function renderChrome() {
           <p><a href="tel:+919843052912">+91 98430 52912</a><br><a href="tel:+919944422122">+91 99444 22122</a><br><a href="tel:+919902724399">+91 99027 24399</a><br><a href="tel:+919488252912">+91 94882 52912</a></p>
           <p><a href="mailto:rohini@tksp.in">rohini@tksp.in</a></p>
           <p>Virudhunagar – 626 001<br>Tamil Nadu, India</p>
+          <div class="footer-social">
+            <a href="https://wa.me/qr/6OKYAKEHY22RO1?s=p" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.88 9.88 0 0 0-8.45 14.99L2.2 22l5.15-1.35A9.9 9.9 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.06.8.82-2.98-.2-.31a8.22 8.22 0 1 1 6.92 3.81Zm4.51-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.53.07-.25-.13-1.05-.39-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.83-.2-.47-.4-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.37 1 2.53c.12.17 1.73 2.65 4.19 3.71.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.46-.28Z"/></svg><span>WhatsApp</span>
+            </a>
+            <a href="https://local.google.com/place?placeid=ChIJa27rjossATsRH_9OJTSRnF4&amp;utm_medium=noren&amp;utm_source=gbp&amp;utm_campaign=2026" target="_blank" rel="noopener noreferrer" aria-label="Open Google business listing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-2 3.02v2.52h3.24c1.9-1.75 2.98-4.32 2.98-7.37Z"/><path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.4l-3.24-2.52c-.9.6-2.05.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.07v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.41 13.92a6 6 0 0 1 0-3.84v-2.6H3.07a10 10 0 0 0 0 9.04l3.34-2.6Z"/><path fill="#EA4335" d="M12 5.96c1.47 0 2.79.51 3.83 1.5l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.93 5.48l3.34 2.6C7.2 7.72 9.4 5.96 12 5.96Z"/></svg><span>Google</span>
+            </a>
+          </div>
         </div>
       </div>
       <div class="wrap footer-bottom">
@@ -1095,7 +1103,7 @@ function initContactForm() {
     });
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const valid = fields.map(validate).every(Boolean);
     if (!valid) {
@@ -1103,10 +1111,24 @@ function initContactForm() {
       return;
     }
 
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
     if (response) {
       response.hidden = false;
-      response.focus();
-      response.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      response.textContent = "Sending your enquiry…";
+    }
+    try {
+      await fetch("https://script.google.com/macros/s/AKfycbzKaLiezENEDJFYhaRP5whzxPCEBZHSc38UXtmKdgRIv4AhJzpBgWfHsUmnkOVWYCCZ/exec", {
+        method: "POST",
+        mode: "no-cors",
+        body: new URLSearchParams(new FormData(form))
+      });
+      if (response) response.textContent = "Your enquiry was sent. We cannot confirm delivery automatically; please contact us if you need confirmation.";
+    } catch (error) {
+      if (response) response.textContent = "We couldn't send your enquiry. Please try again or email rohini@tksp.in.";
+    } finally {
+      button.disabled = false;
+      if (response) response.focus();
     }
   });
 }

@@ -69,7 +69,7 @@ async function main() {
           <table><thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead><tbody>${product.specs.map(([label, value]) => `<tr><th scope="row">${escape(label)}</th><td>${escape(value)}</td></tr>`).join('')}</tbody></table>
         </section>
         <footer><div class="footer-inner">
-          <div><strong>Rohini Metals</strong><br>94/1E, Kathaliampatti Street<br>Virudhunagar – 626 001, Tamil Nadu, India</div>
+          <div><strong>Rohini Metals</strong><br>94/1E, Kathalampatti Street<br>Virudhunagar – 626 001, Tamil Nadu, India</div>
           <div class="footer-contact">+91 4562 280105 / +91 4562 280150<br>rohini@tksp.in</div>
         </div></footer>
       </main></body></html>`);
